@@ -1,19 +1,25 @@
-const { Pool } = require('pg');
+const { Sequelize } = require('sequelize');
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: {
-    rejectUnauthorized: false
-  }
+const sequelize = new Sequelize(process.env.DATABASE_URL, {
+  dialect: 'postgres',
+  dialectOptions: {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false
+    }
+  },
+  logging: false 
 });
 
-pool.connect((err, client, release) => {
-  if (err) {
-    console.error('❌ Database connection error:', err.message);
-  } else {
-    console.log('✅ Connected to Supabase PostgreSQL');
-    release();
+const testConnection = async () => {
+  try {
+    await sequelize.authenticate();
+    console.log('✅ Connected to Supabase via Sequelize');
+  } catch (err) {
+    console.error('❌ Connection error:', err.message);
   }
-});
+};
 
-module.exports = pool;
+testConnection();
+
+module.exports = sequelize;
