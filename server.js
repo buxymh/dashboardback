@@ -1,28 +1,28 @@
 require('dotenv').config();
 
 const express = require('express');
-const cors    = require('cors');
+const cors = require('cors');
 
 require('./src/models/associations');
 
 const app = express();
 
-app.use(cors({ origin: 'http://localhost:3000' }));
+app.use(cors({ origin: 'http://localhost:3000' }));   //!!!!?
 app.use(express.json());
 
-app.use('/api/users',        require('./src/routes/users'));
+app.use('/api/users', require('./src/routes/users'));
 app.use('/api/transactions', require('./src/routes/transactions'));
-app.use('/api/lines',        require('./src/routes/lines'));
-app.use('/api/dashboard',    require('./src/routes/dashboard'));
+app.use('/api/lines', require('./src/routes/lines'));
+app.use('/api/dashboard', require('./src/routes/dashboard'));
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'Transit backend is running' });
+  res.json({ status: 'ok', message: 'transit backend is running' });
 });
 
 //srver
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).json({ error: 'Internal server error' });
+  res.status(500).json({ error: 'internal server error' });
 });
 
 const PORT = process.env.PORT || 5000;

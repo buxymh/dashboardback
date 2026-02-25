@@ -59,43 +59,6 @@ const getAllTransactions = async (req, res) => {
   }
 };
 
-// GET /api/transactions/export
-const exportTransactions = async (req, res) => {
-  try {
-    const transactions = await Transaction.findAll({
-      include: [{
-        model: Card,
-        as: 'card',
-        required: false,
-        include: [{
-          model: User,
-          as: 'user',
-          required: false,
-          attributes: ['first_name', 'last_name']
-        }]
-      }],
-      order: [['timestamp', 'DESC']]
-    });
-
-    const header = 'Transaction ID,Type,Amount,Date & Time,Card UID,Device UID,User';
-
-    const rows = transactions.map(t => {
-      const userName = t.card?.user? `${t.card.user.first_name} ${t.card.user.last_name}`: 'Anonymous';
-      return `${t.transaction_id},${t.type},${t.amount},${t.timestamp},${t.card_uid},${t.device_uid},"${userName}"`;
-    });
-
-    const csv = [header, ...rows].join('\n');
-
-    res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', 'attachment; filename=transactions.csv');
-    res.send(csv);
-  } catch (err) {
-    console.error('exportTransactions error:', err.message);
-    res.status(500).json({ error: 'Server error' });
-  }
-};
-
 module.exports = {
   getAllTransactions,
-  exportTransactions
 };

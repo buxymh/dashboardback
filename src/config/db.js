@@ -14,9 +14,9 @@ const sequelize = new Sequelize(process.env.DATABASE_URL, {
 const testConnection = async () => {
   try {
     await sequelize.authenticate();
-    console.log('✅ Connected to Supabase via Sequelize');
+    console.log('Connected to Supabase via Sequelize');
   } catch (err) {
-    console.error('❌ Connection error:', err.message);
+    console.error('Connection error:', err.message);
   }
 };
 

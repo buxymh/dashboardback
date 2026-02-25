@@ -144,6 +144,29 @@ const blockCard = async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 };
+// PUT /api/users/card/:uid/activate
+const activateCard = async (req, res) => {
+  try {
+    const { uid } = req.params;
+
+    const card = await Card.findOne({ where: { card_uid: uid } });
+
+    if (!card) {
+      return res.status(404).json({ error: 'Card not found' });
+    }
+
+    await card.update({ status: 'active' });
+
+    await ActivityLog.create({
+      action: `Card ${uid} was activated`
+    });
+
+    res.json({ message: 'Card activated', card });
+  } catch (err) {
+    console.error('activateCard error:', err.message);
+    res.status(500).json({ error: 'Server error' });
+  }
+};
 
 // DELETE /api/users/card/:uid
 const deleteCard = async (req, res) => {
@@ -175,5 +198,6 @@ module.exports = {
   addCard,
   topUpCard,
   blockCard,
+  activateCard,
   deleteCard
 };
