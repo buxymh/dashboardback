@@ -1,6 +1,7 @@
 const { User, Card, ActivityLog } = require('../models/associations');
 
-const getAllUsers = async (req, res) => {
+//get users
+const getallusers = async (req, res) => {
   try {
     const cards = await Card.findAll({
       include: [{
@@ -26,13 +27,13 @@ const getAllUsers = async (req, res) => {
 
     res.json(result);
   } catch (err) {
-    console.error('getAllUsers error:', err.message);
+    console.error('getallusers error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
 
-// GET /api/users/:id
-const getUserById = async (req, res) => {
+//get user  :id
+const getuserbyid = async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -49,13 +50,13 @@ const getUserById = async (req, res) => {
 
     res.json(user);
   } catch (err) {
-    console.error('getUserById error:', err.message);
+    console.error('getuserbyid error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
 
-// POST /api/users/card
-const addCard = async (req, res) => {
+//post card (create new inactive card)
+const addcard = async (req, res) => {
   try {
     const { card_uid } = req.body;
 
@@ -78,13 +79,13 @@ const addCard = async (req, res) => {
     if (err.name === 'SequelizeUniqueConstraintError') {
       return res.status(400).json({ error: 'Card UID already exists' });
     }
-    console.error('addCard error:', err.message);
+    console.error('addcard error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
 
-// POST /api/users/topup
-const topUpCard = async (req, res) => {
+//post topup
+const topupcard = async (req, res) => {
   try {
     const { card_uid, amount } = req.body;
 
@@ -116,13 +117,13 @@ const topUpCard = async (req, res) => {
 
     res.json({ message: 'Top-up successful', new_balance: newBalance });
   } catch (err) {
-    console.error('topUpCard error:', err.message);
+    console.error('topupcard error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
 
-// PUT /api/users/card/:uid/block
-const blockCard = async (req, res) => {
+//put card (block card)  :uid
+const blockcard = async (req, res) => {
   try {
     const { uid } = req.params;
 
@@ -140,12 +141,12 @@ const blockCard = async (req, res) => {
 
     res.json({ message: 'Card blocked', card });
   } catch (err) {
-    console.error('blockCard error:', err.message);
+    console.error('blockcard error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
-// PUT /api/users/card/:uid/activate
-const activateCard = async (req, res) => {
+//put card (activate card)  :uid
+const activatecard = async (req, res) => {
   try {
     const { uid } = req.params;
 
@@ -163,13 +164,13 @@ const activateCard = async (req, res) => {
 
     res.json({ message: 'Card activated', card });
   } catch (err) {
-    console.error('activateCard error:', err.message);
+    console.error('activatecard error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
 
-// DELETE /api/users/card/:uid
-const deleteCard = async (req, res) => {
+//delete card  :uid
+const deletecard = async (req, res) => {
   try {
     const { uid } = req.params;
 
@@ -187,17 +188,17 @@ const deleteCard = async (req, res) => {
 
     res.json({ message: 'Card deleted successfully' });
   } catch (err) {
-    console.error('deleteCard error:', err.message);
+    console.error('deletecard error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
 
 module.exports = {
-  getAllUsers,
-  getUserById,
-  addCard,
-  topUpCard,
-  blockCard,
-  activateCard,
-  deleteCard
+  getallusers,
+  getuserbyid,
+  addcard,
+  topupcard,
+  blockcard,
+  activatecard,
+  deletecard
 };

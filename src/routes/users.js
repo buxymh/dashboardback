@@ -1,14 +1,14 @@
 const express = require('express');
 const router  = express.Router();
-const { getAllUsers, getUserById, addCard, topUpCard, blockCard, activateCard, deleteCard
+const { getallusers, getuserbyid, addcard, topupcard, blockcard, activatecard, deletecard
 } = require('../controllers/userController');
 
-router.get('/',getAllUsers);
-router.get('/:id',getUserById);
-router.post('/card',addCard);
-router.post('/topup',topUpCard);
-router.put('/card/:uid/block',blockCard);
-router.put('/card/:uid/activate',activateCard);
-router.delete('/card/:uid',deleteCard);
+router.get('/',getallusers);
+router.get('/:id',getuserbyid);
+router.post('/card',addcard);
+router.post('/topup',topupcard);
+router.put('/card/:uid/block',blockcard);
+router.put('/card/:uid/activate',activatecard);
+router.delete('/card/:uid',deletecard);
 
 module.exports = router;

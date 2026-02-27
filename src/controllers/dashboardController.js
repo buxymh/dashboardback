@@ -2,8 +2,8 @@ const { User, Card, Transaction, ActivityLog } = require('../models/associations
 const { Op } = require('sequelize');
 const sequelize = require('../config/db');
 
-// GET /api/dashboard
-const getDashboard = async (req, res) => {
+//get dashboard
+const getdashboard = async (req, res) => {
   try {
     const [stats, weekly, growth, activity] = await Promise.all([
 
@@ -14,8 +14,7 @@ const getDashboard = async (req, res) => {
         Transaction.count({
           where: {
             type: 'ride',
-            timestamp: { [Op.gte]: new Date(Date.now() - 24 * 60 * 60 * 1000) }
-            // 24 * 60 * 60 * 1000 = 24 hours in milliseconds
+            timestamp: { [Op.gte]: new Date(Date.now() - 6 * 60 * 60 * 1000) }
           }
         })
       ]),
@@ -26,7 +25,7 @@ const getDashboard = async (req, res) => {
           [sequelize.fn('COUNT', sequelize.col('transaction_id')), 'total']
         ],
         where: {
-          timestamp: { [Op.gte]: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }
+          timestamp: { [Op.gte]: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000) }
         },
         group: [sequelize.fn('DATE', sequelize.col('timestamp'))],
         order: [[sequelize.fn('DATE', sequelize.col('timestamp')), 'ASC']],
@@ -60,20 +59,20 @@ const getDashboard = async (req, res) => {
 
     res.json({
       stats: {
-        total_users:   totalUsers,
-        total_cards:   totalCards,
-        total_revenue: totalRevenue || 0,
-        live_traffic:  liveTraffic
+        total_users: totalUsers,
+        total_cards: totalCards,
+        total_revenue: totalRevenue,
+        live_traffic: liveTraffic
       },
-      weekly:   weekly,
-      growth:   growth,
+      weekly: weekly,
+      growth: growth,
       activity: activity
     });
 
   } catch (err) {
-    console.error('getDashboard error:', err.message);
+    console.error('getdashboard error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
 
-module.exports = { getDashboard };
+module.exports = { getdashboard };

@@ -14,12 +14,14 @@ app.use('/api/users', require('./src/routes/users'));
 app.use('/api/transactions', require('./src/routes/transactions'));
 app.use('/api/lines', require('./src/routes/lines'));
 app.use('/api/dashboard', require('./src/routes/dashboard'));
+app.use('/api/distributor', require('./src/routes/distributor'));
+app.use('/api/rfid', require('./src/routes/rfid'));
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'transit backend is running' });
 });
 
-//srver
+//srvr
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ error: 'internal server error' });

@@ -1,8 +1,8 @@
 const { Transaction, Card, User } = require('../models/associations');
 const { Op } = require('sequelize');
 
-// GET /api/transactions
-const getAllTransactions = async (req, res) => {
+//get transac
+const getalltransac = async (req, res) => {
   try {
     const { start, end, card_uid } = req.query;
 
@@ -54,11 +54,11 @@ const getAllTransactions = async (req, res) => {
 
     res.json(result);
   } catch (err) {
-    console.error('getAllTransactions error:', err.message);
+    console.error('getalltransac error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
 
 module.exports = {
-  getAllTransactions,
+  getalltransac,
 };

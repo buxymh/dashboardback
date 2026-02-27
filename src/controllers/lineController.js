@@ -1,8 +1,8 @@
 const { Line, Station, Device, ActivityLog } = require('../models/associations');
 const sequelize = require('../config/db');
 
-// GET /api/lines
-const getAllLines = async (req, res) => {
+//get lines
+const getalllines = async (req, res) => {
   try {
     const lines = await Line.findAll({
       include: [{
@@ -18,13 +18,13 @@ const getAllLines = async (req, res) => {
 
     res.json(lines);
   } catch (err) {
-    console.error('getAllLines error:', err.message);
+    console.error('getalllines error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
 
-// POST /api/lines
-const createLine = async (req, res) => {
+//post lines: create new linz
+const createline = async (req, res) => {
   const t = await sequelize.transaction();
 
   try {
@@ -37,10 +37,10 @@ const createLine = async (req, res) => {
     const line = await Line.create({ name, type }, { transaction: t });
 
     if (stations && stations.length > 0) {
-      for (const stationName of stations) {
+      for (const stationame of stations) {
         await Station.create({
           line_id: line.line_id,
-          name:    stationName
+          name:    stationame
         }, { transaction: t });
       }
     }
@@ -58,13 +58,13 @@ const createLine = async (req, res) => {
     res.status(201).json(createdLine);
   } catch (err) {
     await t.rollback();
-    console.error('createLine error:', err.message);
+    console.error('createline error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
 
-// DELETE /api/lines/:id
-const deleteLine = async (req, res) => {
+//delete line  :id
+const deleteline = async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -74,23 +74,23 @@ const deleteLine = async (req, res) => {
       return res.status(404).json({ error: 'Line not found' });
     }
 
-    const lineName = line.name;
+    const linename = line.name;
 
     await line.destroy();
 
     await ActivityLog.create({
-      action: `Line "${lineName}" was deleted`
+      action: `Line "${linename}" was deleted`
     });
 
     res.json({ message: 'Line deleted successfully' });
   } catch (err) {
-    console.error('deleteLine error:', err.message);
+    console.error('deleteline error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 };
 
 module.exports = {
-  getAllLines,
-  createLine,
-  deleteLine
+  getalllines,
+  createline,
+  deleteline
 };

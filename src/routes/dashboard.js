@@ -1,7 +1,7 @@
 const express = require('express');
 const router  = express.Router();
-const { getDashboard } = require('../controllers/dashboardController');
+const { getdashboard } = require('../controllers/dashboardController');
 
-router.get('/', getDashboard);
+router.get('/', getdashboard);
 
 module.exports = router;
