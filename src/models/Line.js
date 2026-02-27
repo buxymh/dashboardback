@@ -14,6 +14,22 @@ const Line = sequelize.define('Line', {
   type: {
     type: DataTypes.STRING,
     allowNull: false
+  },
+  fare_type: {
+    type: DataTypes.STRING,
+    defaultValue: 'FIXED'
+  },
+  price_per_km: {
+    type: DataTypes.DECIMAL(10, 2),
+    defaultValue: 0.00
+  },
+  base_fare: {
+    type: DataTypes.DECIMAL(10, 2),
+    defaultValue: 0.00
+  },
+  max_fare: {
+    type: DataTypes.DECIMAL(10, 2),
+    defaultValue: 0.00
   }
 }, {
   tableName: 'lines',

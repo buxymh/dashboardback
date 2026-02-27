@@ -8,11 +8,15 @@ const Station = sequelize.define('Station', {
     autoIncrement: true
   },
   line_id: {
-    type: DataTypes.INTEGER,
+    type: DataTypes.INTEGER
   },
   name: {
     type: DataTypes.STRING,
     allowNull: false
+  },
+  distance: {
+    type: DataTypes.DECIMAL(8, 2),
+    defaultValue: 0.00
   }
 }, {
   tableName: 'stations',

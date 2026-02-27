@@ -23,6 +23,17 @@ const Transaction = sequelize.define('Transaction', {
   },
   device_uid: {
     type: DataTypes.STRING
+  },
+  status: {
+    type: DataTypes.STRING,
+    defaultValue: 'COMPLETED'
+  },
+  station_id: {
+    type: DataTypes.INTEGER
+  },
+  distance: {
+    type: DataTypes.DECIMAL(8, 2),
+    defaultValue: 0.00
   }
 }, {
   tableName: 'transactions',
