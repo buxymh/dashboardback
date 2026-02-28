@@ -28,7 +28,8 @@ const swaggerOptions = {
       { name: 'Lines', description: 'Transit lines management' },
       { name: 'Dashboard', description: 'Dashboard stats and analytics' },
       { name: 'Distributor', description: 'Card distributor machine endpoints' },
-      { name: 'RFID', description: 'RFID card verification at stations' }
+      { name: 'RFID', description: 'RFID card verification at stations' },
+      { name: 'Reports', description: 'User reports from the mobile app' }
     ]
   },
   apis: ['./src/routes/*.js']
@@ -44,6 +45,7 @@ app.use('/api/lines', require('./src/routes/lines'));
 app.use('/api/dashboard', require('./src/routes/dashboard'));
 app.use('/api/distributor', require('./src/routes/distributor'));
 app.use('/api/rfid', require('./src/routes/rfid'));
+app.use('/api/reports', require('./src/routes/reports'));
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'transit backend is running' });

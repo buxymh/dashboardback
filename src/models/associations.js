@@ -1,10 +1,11 @@
-const User        = require('./User');
-const Card        = require('./Card');
+const User = require('./User');
+const Card = require('./Card');
 const Transaction = require('./Transaction');
-const Line        = require('./Line');
-const Station     = require('./Station');
+const Line = require('./Line');
+const Station = require('./Station');
 const ActivityLog = require('./ActivityLog');
-const Admin       = require('./Admin');
+const Admin = require('./Admin');
+const Report = require('./Report');
 
 User.hasMany(Card, { 
   foreignKey: 'user_id',
@@ -43,6 +44,7 @@ Transaction.belongsTo(Card, {
   targetKey:  'card_uid',
   as: 'card'
 });
+Report.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 
 module.exports = {
   User,
@@ -51,5 +53,6 @@ module.exports = {
   Line,
   Station,
   ActivityLog,
-  Admin
+  Admin,
+  Report
 };
